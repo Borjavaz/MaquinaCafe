@@ -24,17 +24,18 @@ open class MaquinaCafe {
 
     //Inserta crédito en la máquina.
     fun insertarCredito(cantidad: Double) {
+        estadoActual = EstadoMaquinaCafe.Pagando
         creditoActual += cantidad
         println("Crédito insertado: €${"%.2f".format(cantidad)}")
 
         if (estadoActual is EstadoMaquinaCafe.CreditoInsuficiente) {
-            estadoActual = EstadoMaquinaCafe.SeleccionandoProducto
+            estadoActual = EstadoMaquinaCafe.Pagando
         }
     }
 
     // Selecciona un producto y gestiona el flujo de preparación del café.
     fun seleccionarProducto(valorProducto: Double) {
-        if (estadoActual !is EstadoMaquinaCafe.SeleccionandoProducto) {
+        if (estadoActual !is EstadoMaquinaCafe.Pagando) {
             println("Error: Debes estar en estado 'SeleccionandoProducto'. Estado actual: $estadoActual")
             return
         }
@@ -56,14 +57,14 @@ open class MaquinaCafe {
     protected open fun prepararCafe() {
         println("Preparando café...")
         Thread.sleep(2000)
-        estadoActual = EstadoMaquinaCafe.SirviendoCafe
+        estadoActual = EstadoMaquinaCafe.PreparandoCafe
         servirCafe()
     }
 
     // Sirve el café y vuelve a seleccionar producto.
     protected open fun servirCafe() {
         println("Sirviendo café... ¡Disfruta!")
-        estadoActual = EstadoMaquinaCafe.SeleccionandoProducto
+        estadoActual = EstadoMaquinaCafe.SirviendoCafe
     }
 
     // Apaga la máquina y resetea crédito.
@@ -78,19 +79,5 @@ open class MaquinaCafe {
         println("Reiniciando máquina...")
         estadoActual = EstadoMaquinaCafe.Apagada
         creditoActual = 0.0
-    }
-}
-class MaquinaCafePremium : MaquinaCafe() {
-    // Sirve café con leche.
-    fun servirCafeConLeche() {
-        if (estadoActual is EstadoMaquinaCafe.SeleccionandoProducto) {
-            println("Preparando café con leche...")
-            estadoActual = EstadoMaquinaCafe.PreparandoCafe
-            Thread.sleep(2000)
-            println("Sirviendo café con leche... ¡Disfruta!")
-            estadoActual = EstadoMaquinaCafe.SeleccionandoProducto
-        } else {
-            println("No se puede preparar café con leche en el estado actual: $estadoActual")
-        }
     }
 }

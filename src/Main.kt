@@ -2,7 +2,7 @@
  * Programa principal para probar la máquina.
  */
 fun main() {
-    val maquina = MaquinaCafePremium()
+    val maquina = MaquinaCafe()
 
     println("--- Encendiendo la máquina ---")
     maquina.mostrarEstado()
@@ -17,15 +17,8 @@ fun main() {
     maquina.seleccionarProducto(2.50)
     maquina.mostrarEstado()
 
-    println("\n--- Sirviendo café con leche ---")
-    maquina.servirCafeConLeche()
-    maquina.mostrarEstado()
-
     println("\n--- Apagando la máquina ---")
     maquina.apagar()
     maquina.mostrarEstado()
 
-    println("\n--- Reiniciando la máquina ---")
-    maquina.reset()
-    maquina.mostrarEstado()
 }
