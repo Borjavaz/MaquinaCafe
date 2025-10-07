@@ -20,5 +20,4 @@ fun main() {
     println("\n--- Apagando la máquina ---")
     maquina.apagar()
     maquina.mostrarEstado()
-
 }
